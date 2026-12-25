@@ -14,13 +14,13 @@ window.WEDDING_CARD = {
     firstName: "अंबिका",
     fullName: "चि.सौ.कां. अंबिका",
     parents: "सौ. संगिता श्री. नागराज वैजीनाथ चिंदे, रा. कमलनगर ता. कमलनगर जि. बिदर यांची द्वितीय कन्या",
-    image: "assets/bride.jpg"
+    image: "assets/bride.jpg?v=20261225-2"
   },
   groom: {
     firstName: "बसवलिंग",
     fullName: "चि. बसवलिंग",
     parents: "सौ. कमला श्री. सुर्यकांत अण्णाराव काडोदे, रा. होळसमुद्र ता. कमलनगर जि. बिदर यांचे तृतीय चिरंजीव",
-    image: "assets/groom.jpg"
+    image: "assets/groom.jpg?v=20261225-2"
   },
 
   monogram: "B & A",
