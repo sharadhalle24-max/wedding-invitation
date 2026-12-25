@@ -405,7 +405,44 @@
     if (reducedMotion || !("IntersectionObserver" in window)) {
       reveals.forEach((el) => el.classList.add("in-view"));
       rituals.forEach((el) => el.classList.add("is-lit"));
+      document.querySelectorAll(".cinematic-pair").forEach((el) => el.classList.add("is-revealed"));
       return;
+    }
+
+    const pairEl = document.querySelector(".cinematic-pair");
+    if (pairEl) {
+      const pairObs = new IntersectionObserver(
+        (entries, o) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("is-revealed");
+            o.unobserve(e.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -20px 0px" }
+      );
+      pairObs.observe(pairEl);
+
+      // Subtle museum-glass 3D tilt + specular light tracking on pointer devices
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        pairEl.querySelectorAll(".arch-portal-media").forEach((card) => {
+          card.addEventListener("pointermove", (ev) => {
+            const rect = card.getBoundingClientRect();
+            const px = (ev.clientX - rect.left) / rect.width;
+            const py = (ev.clientY - rect.top) / rect.height;
+            card.classList.add("is-tilting");
+            card.style.setProperty("--tilt-y", `${((px - 0.5) * 9).toFixed(2)}deg`);
+            card.style.setProperty("--tilt-x", `${((0.5 - py) * 7).toFixed(2)}deg`);
+            card.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+            card.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+          });
+          card.addEventListener("pointerleave", () => {
+            card.classList.remove("is-tilting");
+            card.style.setProperty("--tilt-x", "0deg");
+            card.style.setProperty("--tilt-y", "0deg");
+          });
+        });
+      }
     }
 
     const obs = new IntersectionObserver(
