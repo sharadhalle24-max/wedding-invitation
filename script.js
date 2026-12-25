@@ -157,39 +157,31 @@
   }
 
   /* --------------------------------------------------------------------------
-     2. Soft Synthesized Temple Chime / Tanpura Swell on Gate Open
+     2. Background Wedding Audio (MP3 — starts on Tap to Open)
      -------------------------------------------------------------------------- */
-  let audioCtx = null;
   let audioMuted = false;
 
   function playRoyalChime() {
-    if (audioMuted || reducedMotion) return;
+    if (audioMuted) return;
+    const audio = $("bg-audio");
+    if (!audio) return;
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audioCtx = audioCtx || new AC();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-
-      const now = audioCtx.currentTime;
-      // Serene Indian pentatonic / Raag Bhupali inspired bell chord (C4, D4, E4, G4, A4, C5)
-      const notes = [261.63, 329.63, 392.0, 523.25, 659.25];
-      notes.forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.11);
-
-        gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
-        gain.gain.exponentialRampToValueAtTime(0.045 / (idx * 0.35 + 1), now + idx * 0.11 + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 3.4);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.11);
-        osc.stop(now + idx * 0.11 + 3.6);
-      });
+      audio.volume = 0.72;
+      const p = audio.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
     } catch {
       // Ignore blocked audio gracefully
+    }
+  }
+
+  function pauseMusic(reset) {
+    const audio = $("bg-audio");
+    if (!audio) return;
+    try {
+      audio.pause();
+      if (reset) audio.currentTime = 0;
+    } catch {
+      // Ignore
     }
   }
 
@@ -200,7 +192,14 @@
       audioMuted = !audioMuted;
       btn.setAttribute("aria-pressed", String(audioMuted));
       icon.className = audioMuted ? "ph ph-speaker-slash" : "ph ph-speaker-high";
-      if (!audioMuted) playRoyalChime();
+      if (audioMuted) pauseMusic(false);
+      else playRoyalChime();
+    });
+
+    // Pause politely when tab/phone is backgrounded, resume on return if open
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pauseMusic(false);
+      else if (document.body.classList.contains("revealed") && !audioMuted) playRoyalChime();
     });
   }
 
@@ -374,6 +373,7 @@
 
     function closeDoors() {
       opened = false;
+      pauseMusic(true);
       document.body.classList.add("doors-closed");
       document.body.classList.remove("revealed");
       controls.hidden = true;
