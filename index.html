@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>चि. बसवलिंग व चि.सौ.कां. अंबिका — शुभविवाह निमंत्रण</title>
+  <meta name="description" content="काडोदे परिवार विवाह सोहळा — चि. बसवलिंग आणि चि.सौ.कां. अंबिका यांचा शुभविवाह दि. 01/01/2027.">
+  <meta name="theme-color" content="#F5EDE0">
+
+  <!-- Refined Regal Editorial + Devanagari Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Single Icon Family: Phosphor Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="doors-closed">
+  <!-- Full-screen 60fps Canvas: Rose Petals, Gold Foil & Light Sparks -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Controls (Only shown once envelope opens) -->
+  <div class="floating-controls" id="floating-controls" hidden>
+    <button type="button" class="fab-btn" id="audio-toggle" aria-label="Mute or unmute ambient chime" aria-pressed="false">
+      <i class="ph ph-speaker-high" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="fab-btn" id="replay-doors-btn" aria-label="Close and replay invitation envelope">
+      <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       WESTERN-STYLE IVORY ENVELOPE REVEAL WITH GOLD WAX SEAL ("TAP TO OPEN")
+       ========================================================================= -->
+  <section class="gate-overlay" id="gate-overlay" aria-label="Wedding invitation envelope">
+    <div class="gate-backlight" id="gate-backlight" aria-hidden="true"></div>
+    <!-- Real botanical paper flat-lay texture + soft dappled morning sunlight -->
+    <div class="pin-bg" aria-hidden="true"></div>
+    <div class="pin-sunlight" aria-hidden="true"></div>
+    <div class="pin-grain" aria-hidden="true"></div>
+
+    <button
+      type="button"
+      class="gate-trigger"
+      id="gate-trigger"
+      aria-label="Tap to open wedding invitation"
+    >
+      <span class="pin-header">
+        <span class="gate-top-invocation" id="gate-invocation">।। ओम श्री गुरू बसवलिंगाय नमः ।।</span>
+        <span class="pin-kicker">Wedding Invitation</span>
+      </span>
+
+      <span class="pin-suite" aria-hidden="true">
+        <!-- Layered tilted vellum sheet behind envelope (Pinterest flat-lay depth) -->
+        <span class="pin-backing">
+          <span class="pin-backing-line"></span>
+        </span>
+
+        <!-- Subtle second ivory mat card peeking at bottom-right -->
+        <span class="pin-backing-alt"></span>
+
+        <!-- Main Luxury Envelope -->
+        <span class="env">
+          <span class="env-shadow"></span>
+          <span class="env-back"></span>
+
+          <!-- Arched Handmade Letterpress Card sliding out -->
+          <span class="env-card">
+            <span class="env-card-frame">
+              <span class="ec-kicker">।। शुभविवाह ।।</span>
+              <span class="ec-names" id="gate-card-names">बसवलिंग &amp; अंबिका</span>
+              <span class="ec-rule"><i></i></span>
+              <span class="ec-date" id="gate-card-date">01 जानेवारी 2027</span>
+              <span class="ec-venue">हरिनाथ महाराज मंदिर, होळसमुद्र</span>
+            </span>
+          </span>
+
+          <!-- Tactile Layered Envelope Front Pocket -->
+          <span class="env-front">
+            <svg viewBox="0 0 600 400" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="pinPocketL" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fcf8f0"/><stop offset="1" stop-color="#ebdfc9"/>
+                </linearGradient>
+                <linearGradient id="pinPocketR" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fcf8f0"/><stop offset="1" stop-color="#e8dbc4"/>
+                </linearGradient>
+                <linearGradient id="pinPocketB" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#fdfaf3"/><stop offset="1" stop-color="#f2e7d3"/>
+                </linearGradient>
+                <filter id="pinFoldShadow" x="-5%" y="-10%" width="110%" height="125%">
+                  <feDropShadow dx="0" dy="-4" stdDeviation="6" flood-color="#5e431a" flood-opacity=".16"/>
+                </filter>
+              </defs>
+              <path d="M0 0 L300 218 L0 400 Z" fill="url(#pinPocketL)"/>
+              <path d="M600 0 L300 218 L600 400 Z" fill="url(#pinPocketR)"/>
+              <path d="M0 400 Q268 188 300 184 Q332 188 600 400 Z" fill="url(#pinPocketB)" filter="url(#pinFoldShadow)"/>
+              <path d="M0 400 Q268 188 300 184 Q332 188 600 400" fill="none" stroke="#c8a258" stroke-width="1" stroke-opacity=".55"/>
+              <path d="M0 0 L300 218 M600 0 L300 218" fill="none" stroke="#c8a258" stroke-width="0.8" stroke-opacity=".28"/>
+            </svg>
+          </span>
+
+          <!-- Graceful Curved-Tip Luxury Flap with Botanical Marble Liner -->
+          <span class="env-flap">
+            <span class="flap-face flap-outer">
+              <svg viewBox="0 0 600 260" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="pinFlapOut" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fffdf8"/><stop offset=".68" stop-color="#f5ecdc"/><stop offset="1" stop-color="#ece0cb"/>
+                  </linearGradient>
+                  <filter id="pinFlapShad" x="-5%" y="-5%" width="110%" height="128%">
+                    <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#523916" flood-opacity=".24"/>
+                  </filter>
+                </defs>
+                <path d="M0 0 L600 0 L338 228 Q300 258 262 228 Z" fill="url(#pinFlapOut)" filter="url(#pinFlapShad)"/>
+                <path d="M0 0 L262 228 Q300 258 338 228 L600 0" fill="none" stroke="#c8a258" stroke-width="1.2" stroke-opacity=".68"/>
+                <path d="M24 8 L266 218 Q300 245 334 218 L576 8" fill="none" stroke="#c8a258" stroke-width="0.7" stroke-opacity=".3" stroke-dasharray="2 5"/>
+              </svg>
+            </span>
+            <span class="flap-face flap-inner">
+              <svg viewBox="0 0 600 260" preserveAspectRatio="none">
+                <defs>
+                  <clipPath id="pinLinerClip">
+                    <path d="M0 260 L600 260 L338 32 Q300 2 262 32 Z"/>
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#pinLinerClip)">
+                  <rect width="600" height="260" fill="#efe3cf"/>
+                  <image href="assets/marble-bg.jpg" width="600" height="260" preserveAspectRatio="xMidYMid slice" opacity="0.88"/>
+                </g>
+                <path d="M0 260 L262 32 Q300 2 338 32 L600 260" fill="none" stroke="#c8a258" stroke-width="1.3" stroke-opacity=".75"/>
+              </svg>
+            </span>
+          </span>
+
+          <!-- Draped Champagne Silk Chiffon Ribbon Bands -->
+          <span class="pin-ribbon pin-ribbon-h"></span>
+          <span class="pin-ribbon pin-ribbon-v"></span>
+          <span class="pin-ribbon-tail tail-left"></span>
+          <span class="pin-ribbon-tail tail-right"></span>
+
+          <!-- Delicate Pressed Baby's Breath Sprig tucked beneath the seal -->
+          <svg class="pin-sprig" viewBox="0 0 140 170" aria-hidden="true">
+            <defs>
+              <linearGradient id="pLeaf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c9bea6" stop-opacity=".75"/>
+                <stop offset="1" stop-color="#9e9278" stop-opacity=".42"/>
+              </linearGradient>
+            </defs>
+            <path d="M18,162 C36,118 68,78 118,18" fill="none" stroke="#8f7e60" stroke-width="1.3" stroke-linecap="round"/>
+            <g transform="translate(32.0 133.3) rotate(-18.7)"><path d="M0 0 C6.0 -6.2 17.3 -5.7 24.0 0 C17.3 5.7 6.0 6.2 0 0 Z" fill="url(#pLeaf)" stroke="#9d8c6a" stroke-width="0.7"/><path d="M0 0 L20.4 0" stroke="#9d8c6a" stroke-width="0.45" stroke-opacity=".65"/></g><g transform="translate(40.8 118.4) rotate(-99.7)"><path d="M0 0 C5.5 -5.7 15.8 -5.2 21.9 0 C15.8 5.2 5.5 5.7 0 0 Z" fill="url(#pLeaf)" stroke="#9d8c6a" stroke-width="0.7"/><path d="M0 0 L18.6 0" stroke="#9d8c6a" stroke-width="0.45" stroke-opacity=".65"/></g><g transform="translate(50.9 103.3) rotate(-13.3)"><path d="M0 0 C5.0 -5.1 14.3 -4.7 19.8 0 C14.3 4.7 5.0 5.1 0 0 Z" fill="url(#pLeaf)" stroke="#9d8c6a" stroke-width="0.7"/><path d="M0 0 L16.8 0" stroke="#9d8c6a" stroke-width="0.45" stroke-opacity=".65"/></g><g transform="translate(62.1 87.6) rotate(-95.4)"><path d="M0 0 C4.4 -4.6 12.7 -4.2 17.7 0 C12.7 4.2 4.4 4.6 0 0 Z" fill="url(#pLeaf)" stroke="#9d8c6a" stroke-width="0.7"/><path d="M0 0 L15.0 0" stroke="#9d8c6a" stroke-width="0.45" stroke-opacity=".65"/></g><g transform="translate(74.6 71.2) rotate(-10.0)"><path d="M0 0 C3.9 -4.1 11.2 -3.7 15.6 0 C11.2 3.7 3.9 4.1 0 0 Z" fill="url(#pLeaf)" stroke="#9d8c6a" stroke-width="0.7"/><path d="M0 0 L13.3 0" stroke="#9d8c6a" stroke-width="0.45" stroke-opacity=".65"/></g><g transform="translate(88.4 53.9) rotate(-93.0)"><path d="M0 0 C3.4 -3.5 9.7 -3.2 13.5 0 C9.7 3.2 3.4 3.5 0 0 Z" fill="url(#pLeaf)" stroke="#9d8c6a" stroke-width="0.7"/><path d="M0 0 L11.5 0" stroke="#9d8c6a" stroke-width="0.45" stroke-opacity=".65"/></g>
+            <circle cx="118" cy="18" r="4.2" fill="#fffdf8" stroke="#c8b38e" stroke-width="0.6"/><circle cx="118" cy="18" r="1.3" fill="#c89e52"/><circle cx="108" cy="25" r="3.6" fill="#fffdf8" stroke="#c8b38e" stroke-width="0.6"/><circle cx="108" cy="25" r="1.1" fill="#c89e52"/><circle cx="124" cy="28" r="3.1" fill="#fffdf8" stroke="#c8b38e" stroke-width="0.6"/><circle cx="124" cy="28" r="0.9" fill="#c89e52"/><circle cx="96" cy="36" r="3.5" fill="#fffdf8" stroke="#c8b38e" stroke-width="0.6"/><circle cx="96" cy="36" r="1.1" fill="#c89e52"/><circle cx="112" cy="42" r="2.8" fill="#fffdf8" stroke="#c8b38e" stroke-width="0.6"/><circle cx="112" cy="42" r="0.8" fill="#c89e52"/><circle cx="88" cy="52" r="3.4" fill="#fffdf8" stroke="#c8b38e" stroke-width="0.6"/><circle cx="88" cy="52" r="1.0" fill="#c89e52"/><circle cx="104" cy="58" r="2.6" fill="#fffdf8" stroke="#c8b38e" stroke-width="0.6"/><circle cx="104" cy="58" r="0.8" fill="#c89e52"/><circle cx="76" cy="68" r="3.2" fill="#fffdf8" stroke="#c8b38e" stroke-width="0.6"/><circle cx="76" cy="68" r="1.0" fill="#c89e52"/><circle cx="58" cy="86" r="3" fill="#fffdf8" stroke="#c8b38e" stroke-width="0.6"/><circle cx="58" cy="86" r="0.9" fill="#c89e52"/><circle cx="92" cy="74" r="2.5" fill="#fffdf8" stroke="#c8b38e" stroke-width="0.6"/><circle cx="92" cy="74" r="0.8" fill="#c89e52"/>
+          </svg>
+
+          <!-- Molten Antique Gold Wax Seal (B & A) -->
+          <span class="env-seal">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <radialGradient id="pinWaxGrad" cx="32%" cy="26%" r="82%">
+                  <stop offset="0" stop-color="#faecc6"/>
+                  <stop offset=".34" stop-color="#d9b261"/>
+                  <stop offset=".74" stop-color="#ad8234"/>
+                  <stop offset="1" stop-color="#7c591d"/>
+                </radialGradient>
+                <radialGradient id="pinWaxWell" cx="64%" cy="74%" r="82%">
+                  <stop offset="0" stop-color="#bf933f"/>
+                  <stop offset="1" stop-color="#ecd394"/>
+                </radialGradient>
+                <filter id="pinWaxDrop" x="-25%" y="-25%" width="150%" height="160%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#422a0c" flood-opacity=".38"/>
+                </filter>
+                <filter id="pinWaxEmboss" x="-10%" y="-10%" width="120%" height="130%">
+                  <feDropShadow dx="0" dy="1" stdDeviation="0" flood-color="#fff8de" flood-opacity=".88"/>
+                </filter>
+              </defs>
+              <path d="M113.64 60.00 L114.07 61.54 L114.02 63.09 L113.59 64.60 L112.90 66.07 L112.08 67.49 L111.23 68.87 L110.39 70.21 L109.55 71.52 L108.69 72.80 L107.76 74.02 L106.79 75.20 L105.80 76.34 L104.90 77.48 L104.17 78.67 L103.70 79.96 L103.50 81.39 L103.51 82.96 L103.62 84.64 L103.65 86.32 L103.40 87.89 L102.73 89.22 L101.57 90.20 L99.95 90.81 L98.02 91.09 L95.96 91.16 L94.02 91.23 L92.39 91.48 L91.20 92.10 L90.46 93.19 L90.11 94.75 L90.00 96.69 L89.93 98.82 L89.73 100.92 L89.26 102.79 L88.45 104.27 L87.32 105.31 L85.94 105.94 L84.40 106.25 L82.81 106.40 L81.24 106.52 L79.74 106.70 L78.30 106.99 L76.91 107.38 L75.54 107.81 L74.16 108.24 L72.78 108.62 L71.39 108.99 L70.00 109.37 L68.63 109.85 L67.26 110.47 L65.88 111.24 L64.47 112.08 L63.02 112.88 L61.53 113.45 L60.00 113.60 L58.48 113.22 L57.01 112.25 L55.64 110.77 L54.38 108.99 L53.22 107.15 L52.12 105.56 L50.99 104.44 L49.78 103.95 L48.41 104.09 L46.87 104.72 L45.18 105.62 L43.41 106.50 L41.66 107.10 L40.04 107.23 L38.62 106.81 L37.44 105.89 L36.47 104.59 L35.65 103.11 L34.89 101.65 L34.07 100.34 L33.14 99.28 L32.06 98.46 L30.83 97.83 L29.50 97.30 L28.12 96.80 L26.72 96.26 L25.32 95.68 L23.92 95.06 L22.48 94.43 L20.99 93.80 L19.44 93.16 L17.90 92.46 L16.45 91.64 L15.24 90.61 L14.37 89.32 L13.95 87.77 L13.99 85.99 L14.39 84.07 L14.99 82.13 L15.56 80.30 L15.86 78.65 L15.70 77.25 L15.00 76.05 L13.80 75.01 L12.25 74.02 L10.62 72.98 L9.19 71.82 L8.22 70.49 L7.86 69.02 L8.16 67.45 L9.02 65.85 L10.24 64.27 L11.57 62.77 L12.76 61.35 L13.64 60.00 L14.11 58.69 L14.19 57.38 L13.95 56.05 L13.55 54.67 L13.10 53.26 L12.69 51.81 L12.38 50.35 L12.15 48.87 L11.97 47.38 L11.81 45.85 L11.68 44.30 L11.62 42.74 L11.71 41.20 L12.06 39.74 L12.73 38.41 L13.76 37.26 L15.07 36.29 L16.55 35.46 L18.01 34.68 L19.27 33.83 L20.18 32.77 L20.67 31.42 L20.76 29.74 L20.60 27.79 L20.39 25.68 L20.35 23.61 L20.68 21.78 L21.50 20.39 L22.84 19.52 L24.63 19.18 L26.70 19.28 L28.87 19.63 L30.95 20.02 L32.81 20.24 L34.39 20.14 L35.68 19.67 L36.77 18.86 L37.74 17.81 L38.69 16.66 L39.70 15.55 L40.81 14.59 L42.02 13.81 L43.30 13.20 L44.63 12.71 L45.99 12.29 L47.36 11.91 L48.74 11.59 L50.15 11.36 L51.57 11.31 L53.02 11.49 L54.48 11.89 L55.92 12.45 L57.31 13.04 L58.67 13.49 L60.00 13.60 L61.34 13.26 L62.72 12.41 L64.20 11.14 L65.78 9.64 L67.45 8.17 L69.17 7.02 L70.85 6.44 L72.43 6.55 L73.83 7.37 L75.04 8.77 L76.08 10.52 L77.01 12.32 L77.94 13.92 L78.97 15.12 L80.16 15.85 L81.56 16.15 L83.14 16.15 L84.83 16.04 L86.52 16.01 L88.14 16.22 L89.59 16.73 L90.84 17.56 L91.90 18.64 L92.80 19.88 L93.60 21.22 L94.34 22.59 L95.02 23.97 L95.64 25.37 L96.16 26.81 L96.56 28.32 L96.86 29.86 L97.09 31.40 L97.36 32.86 L97.78 34.16 L98.50 35.26 L99.59 36.13 L101.06 36.81 L102.83 37.40 L104.73 38.01 L106.52 38.75 L107.97 39.73 L108.89 40.97 L109.19 42.45 L108.90 44.11 L108.20 45.85 L107.34 47.56 L106.59 49.17 L106.22 50.63 L106.39 51.97 L107.14 53.22 L108.36 54.45 L109.87 55.72 L111.40 57.06 L112.72 58.49 Z" fill="url(#pinWaxGrad)" filter="url(#pinWaxDrop)"/>
+              <circle cx="60" cy="60" r="41" fill="none" stroke="#6f4f18" stroke-opacity=".48" stroke-width="1.6"/>
+              <circle cx="60" cy="60" r="38.5" fill="none" stroke="#fff4d1" stroke-opacity=".75" stroke-width="0.9"/>
+              <circle cx="60" cy="60" r="35" fill="url(#pinWaxWell)" fill-opacity=".6"/>
+              <text id="gate-monogram" x="60" y="67.5" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="700" letter-spacing="1.4" fill="#52370d" filter="url(#pinWaxEmboss)">B &amp; A</text>
+            </svg>
+          </span>
+        </span>
+      </span>
+
+      <span class="pin-footer">
+        <span class="gate-couple" id="gate-couple">बसवलिंग &amp; अंबिका</span>
+        <span class="pin-tap-cue">
+          <span class="cta-shimmer" id="gate-cta-text">Tap the seal to open</span>
+        </span>
+      </span>
+    </button>
+  </section>
+
+  <!-- =========================================================================
+       UNBROKEN, FULL-BLEED CINEMATIC INVITATION JOURNEY
+       ========================================================================= -->
+  <main class="cinema-scroll" id="cinema-scroll" aria-label="Wedding Invitation">
+    <!-- SCENE 1: SCULPTED PEARL-IVORY HERO REVEAL -->
+    <section class="scene scene-hero" id="scene-hero">
+      <div class="scene-bg hero-bg-layer"></div>
+      <div class="scene-vignette hero-vignette"></div>
+
+      <div class="hero-halo" aria-hidden="true">
+        <svg viewBox="0 0 600 600" fill="none">
+          <circle cx="300" cy="300" r="286" stroke="rgba(166,131,70,0.22)" stroke-width="0.9" stroke-dasharray="3 8"/>
+          <circle cx="300" cy="300" r="245" stroke="rgba(166,131,70,0.16)" stroke-width="0.8"/>
+          <circle cx="300" cy="300" r="205" stroke="rgba(166,131,70,0.12)" stroke-width="0.8" stroke-dasharray="14 10"/>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-invocation choreo d1" id="hero-invocation">।। ओम श्री गुरू बसवलिंगाय नमः ।।</p>
+        <p class="hero-blessing choreo d2" id="hero-blessing"></p>
+
+        <div class="hero-names choreo d3">
+          <span class="name-line foil-text" id="hero-groom">बसवलिंग</span>
+          <span class="name-parents" id="hero-groom-parents"></span>
+          <span class="hero-weds" id="hero-connector">शुभविवाह</span>
+          <span class="name-line foil-text" id="hero-bride">अंबिका</span>
+          <span class="name-parents" id="hero-bride-parents"></span>
+        </div>
+
+        <div class="hero-date-line choreo d4">
+          <span class="thin-rule"></span>
+          <span class="hero-date-text" id="hero-date">01 जानेवारी 2027</span>
+          <span class="thin-rule"></span>
+        </div>
+        <p class="hero-place choreo d5" id="hero-place"></p>
+
+        <div class="scroll-cue choreo d6" aria-hidden="true">
+          <span class="scroll-cue-line"></span>
+          <i class="ph ph-caret-down"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: SILK PAPER BLESSING + LIVE MUHURAT COUNTDOWN -->
+    <section class="scene scene-silk" id="scene-countdown">
+      <div class="silk-inner">
+        <div class="silk-ornament reveal-rise" aria-hidden="true">
+          <span></span><i></i><span></span>
+        </div>
+        <p class="silk-kicker reveal-rise">Save the Date</p>
+        <p class="silk-quote reveal-rise" id="silk-quote"></p>
+
+        <div class="muhurat-clock reveal-rise" id="muhurat-clock" role="timer" aria-live="off">
+          <div class="clock-unit">
+            <span class="clock-num" id="cd-days">—</span>
+            <span class="clock-lbl">Days</span>
+          </div>
+          <span class="clock-sep" aria-hidden="true"></span>
+          <div class="clock-unit">
+            <span class="clock-num" id="cd-hours">—</span>
+            <span class="clock-lbl">Hours</span>
+          </div>
+          <span class="clock-sep" aria-hidden="true"></span>
+          <div class="clock-unit">
+            <span class="clock-num" id="cd-minutes">—</span>
+            <span class="clock-lbl">Minutes</span>
+          </div>
+          <span class="clock-sep" aria-hidden="true"></span>
+          <div class="clock-unit">
+            <span class="clock-num" id="cd-seconds">—</span>
+            <span class="clock-lbl">Seconds</span>
+          </div>
+        </div>
+
+        <button type="button" class="silk-link-btn reveal-rise" id="save-date-btn">
+          <i class="ph ph-calendar-plus" aria-hidden="true"></i>
+          <span>Add to Calendar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 3: SCROLL-DRAWN GOLDEN THREAD OF CEREMONIES -->
+    <section class="scene scene-ceremonies" id="scene-ceremonies">
+      <div class="ceremonies-backdrop" aria-hidden="true"></div>
+
+      <div class="ceremonies-header reveal-rise">
+        <p class="gold-kicker">विवाह सोहळा</p>
+        <h2 class="scene-heading foil-text" id="events-heading">विवाह कार्यक्रम</h2>
+        <p class="scene-sub" id="events-sub">कृपया सहकुटुंब सहपरिवार उपस्थित राहावे</p>
+      </div>
+
+      <div class="thread-container" id="thread-container">
+        <svg class="golden-thread-svg" id="golden-thread-svg" viewBox="0 0 12 1000" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="6" y1="0" x2="6" y2="1000" stroke="rgba(218,185,112,0.18)" stroke-width="1.5"/>
+          <line id="thread-progress" x1="6" y1="0" x2="6" y2="1000" stroke="#E2C07A" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <ol class="ritual-stream" id="ritual-stream"></ol>
+      </div>
+
+      <!-- Groom (Left) & Bride (Right) Royal Arch Portals — Equal Height -->
+      <div class="cinematic-pair">
+        <figure class="arch-portal">
+          <div class="arch-portal-media">
+            <img id="portal-img-1" class="portal-groom" src="assets/groom.jpg" alt="वर चि. बसवलिंग" loading="lazy">
+          </div>
+          <figcaption class="portal-caption">
+            <span class="portal-role">वर</span>
+            <span class="portal-name" id="portal-name-left">चि. बसवलिंग</span>
+          </figcaption>
+        </figure>
+        <figure class="arch-portal">
+          <div class="arch-portal-media">
+            <img id="portal-img-2" class="portal-bride" src="assets/bride.jpg" alt="वधु चि.सौ.कां. अंबिका" loading="lazy">
+          </div>
+          <figcaption class="portal-caption">
+            <span class="portal-role">वधु</span>
+            <span class="portal-name" id="portal-name-right">चि.सौ.कां. अंबिका</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SCENE 4: VENUE, FAMILY BLESSINGS & RSVP FINALE -->
+    <section class="scene scene-finale" id="scene-venue">
+      <div class="finale-paper-bg" aria-hidden="true"></div>
+
+      <div class="finale-sheet">
+        <div class="finale-venue-head reveal-rise">
+          <p class="finale-kicker" id="venue-kicker">विवाह स्थळ</p>
+          <h2 class="scene-heading finale-title" id="venue-heading">हरिनाथ महाराज मंदिर, होळसमुद्र</h2>
+          <address class="finale-address" id="venue-address"></address>
+          <p class="finale-note" id="venue-note"></p>
+
+          <div class="finale-actions">
+            <a class="finale-btn finale-btn-primary" id="maps-link" href="https://maps.app.goo.gl/L54wvk7wTGSJHDQq6" target="_blank" rel="noopener noreferrer">
+              <i class="ph ph-map-pin" aria-hidden="true"></i>
+              <span>Directions</span>
+            </a>
+            <button type="button" class="finale-btn finale-btn-outline" id="copy-address-btn">
+              <i class="ph ph-copy" aria-hidden="true"></i>
+              <span id="copy-address-label">Copy Address</span>
+            </button>
+            <button type="button" class="finale-btn finale-btn-gold" id="open-rsvp-btn">
+              <i class="ph ph-envelope-open" aria-hidden="true"></i>
+              <span>RSVP</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="finale-divider reveal-rise" aria-hidden="true">
+          <span></span><i></i><span></span>
+        </div>
+
+        <div class="vineet-block reveal-rise">
+          <p class="finale-kicker" id="blessings-kicker">आपले विनीत</p>
+          <p class="vineet-lead" id="vineet-lead"></p>
+          <p class="vineet-note" id="vineet-note"></p>
+        </div>
+
+        <div class="couples-grid reveal-rise" id="couples-grid"></div>
+        <p class="special-member reveal-rise" id="special-member"></p>
+
+        <div class="kids-grid reveal-rise" id="kids-grid"></div>
+
+        <div class="finale-divider reveal-rise" aria-hidden="true">
+          <span></span><i></i><span></span>
+        </div>
+
+        <div class="senders-block reveal-rise">
+          <p class="finale-kicker">प्रेषक</p>
+          <div class="senders-names" id="senders-names"></div>
+          <p class="senders-address" id="senders-address"></p>
+          <div class="phone-pills" id="family-contacts"></div>
+          <p class="closing-family-line" id="closing-family-line"></p>
+          <p class="finale-hashtag" id="finale-hashtag">#काडोदेपरिवार</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Slide-Up RSVP Drawer -->
+  <div class="rsvp-overlay" id="rsvp-overlay" role="dialog" aria-modal="true" aria-labelledby="rsvp-title" hidden>
+    <div class="rsvp-scrim" data-close-rsvp></div>
+    <div class="rsvp-drawer">
+      <div class="rsvp-head">
+        <div>
+          <p class="gold-kicker">Kindly Respond</p>
+          <h2 class="rsvp-title" id="rsvp-title">Confirm Attendance</h2>
+        </div>
+        <button type="button" class="fab-btn" id="rsvp-close-btn" aria-label="Close RSVP">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form class="rsvp-form" id="rsvp-form" novalidate>
+        <div class="r-field">
+          <label for="r-name">Name / Family</label>
+          <input type="text" id="r-name" autocomplete="name" placeholder="Sharma Family" required>
+          <p class="r-err" id="err-name" role="alert" hidden></p>
+        </div>
+
+        <div class="r-row">
+          <div class="r-field">
+            <label for="r-contact">Phone or email</label>
+            <input type="text" id="r-contact" autocomplete="tel" placeholder="+91 98xxx xxxxx" required>
+            <p class="r-err" id="err-contact" role="alert" hidden></p>
+          </div>
+          <div class="r-field">
+            <label for="r-guests">Guests</label>
+            <select id="r-guests">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="r-toggle" role="radiogroup" aria-label="Attendance">
+          <label>
+            <input type="radio" name="attending" value="yes" checked>
+            <span>Joyfully Accepting</span>
+          </label>
+          <label>
+            <input type="radio" name="attending" value="no">
+            <span>Sending Blessings</span>
+          </label>
+        </div>
+
+        <div class="r-field" id="r-functions-wrap">
+          <label>Functions attending</label>
+          <div class="r-checks" id="r-functions"></div>
+        </div>
+
+        <div class="r-field" id="r-meal-wrap">
+          <label for="r-meal">Meal preference</label>
+          <select id="r-meal">
+            <option value="Pure Vegetarian">Pure Vegetarian</option>
+            <option value="Jain">Jain</option>
+            <option value="No preference">No preference</option>
+          </select>
+        </div>
+
+        <div class="r-field">
+          <label for="r-wish">Blessings <span class="opt">(optional)</span></label>
+          <textarea id="r-wish" rows="2" placeholder="Your wishes for the couple"></textarea>
+        </div>
+
+        <button type="submit" class="luxe-btn luxe-btn-gold btn-wide" id="r-submit">Send Response</button>
+      </form>
+
+      <div class="rsvp-done" id="rsvp-done" hidden aria-live="polite">
+        <p class="done-devanagari">धन्यवाद</p>
+        <h3 class="done-heading" id="done-heading">Thank you</h3>
+        <p class="done-sub" id="done-sub"></p>
+        <div class="finale-actions">
+          <button type="button" class="luxe-btn luxe-btn-ghost" id="r-edit-btn">Edit RSVP</button>
+          <a class="luxe-btn luxe-btn-gold" id="wa-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+            <span>WhatsApp RSVP</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sr-only" id="live-msg" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

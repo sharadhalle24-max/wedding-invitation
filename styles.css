@@ -1,0 +1,3144 @@
+/* ==========================================================================
+   Royal Cinematic Indian Wedding Invitation
+   No boxed cards, no tabs, no website navbars.
+   Pure 3D carved palace doors + layered gold foil, canvas petals & scroll thread.
+   ========================================================================== */
+
+:root {
+  --noir: #17060a;
+  --wine-deep: #2a0b12;
+  --wine: #4c1420;
+  --wine-rich: #6b1e2b;
+  --silk: #f8f2e7;
+  --silk-warm: #efe4d2;
+
+  --gold-light: #f6e3b6;
+  --gold: #cfa55b;
+  --gold-deep: #8c6a32;
+  --gold-line: rgba(207, 165, 91, 0.36);
+
+  --ink-dark: #281915;
+  --ink-soft: #5f4b44;
+  --ink-light: #fbf3e4;
+  --ink-light-soft: rgba(251, 243, 228, 0.78);
+
+  --font-display: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", "Cormorant Garamond", serif;
+  --font-num: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --ease-royal: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--noir);
+}
+
+body {
+  margin: 0;
+  background-color: var(--noir);
+  color: var(--ink-light);
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(207, 165, 91, 0.2);
+}
+
+body.doors-closed,
+body.modal-open {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Shimmering Metallic Gold Foil Text — padded box so Devanagari matras never clip */
+.foil-text {
+  display: inline-block;
+  padding: 0.35em 0.1em 0.18em;
+  margin-block: -0.24em -0.12em;
+  background: linear-gradient(115deg,
+      #d4a95d 0%,
+      #f9e8be 28%,
+      #c69646 52%,
+      #fdf0cc 74%,
+      #b68638 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foilShimmer 7.5s linear infinite;
+}
+
+@keyframes foilShimmer {
+  0% {
+    background-position: 0% center;
+  }
+
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Full-screen Canvas for Live Rose Petals & Gold Sparks */
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Minimal Floating Controls */
+.floating-controls {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 60;
+  display: flex;
+  gap: 8px;
+}
+
+.fab-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 227, 182, 0.45);
+  background: rgba(42, 11, 18, 0.72);
+  backdrop-filter: blur(10px);
+  color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.fab-btn:hover {
+  background: rgba(76, 20, 32, 0.85);
+  border-color: var(--gold-light);
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   3D SCULPTED PEARL-IVORY FOLIO DOORS — MODERN LUXURY OPENING
+   ========================================================================== */
+.gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5ede0;
+  transition: opacity 700ms ease 950ms, visibility 0ms linear 1650ms;
+}
+
+.gate-overlay.is-opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Warm sunlit champagne glow blooming behind the parting ivory wings */
+.gate-backlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 251, 240, 1) 0%, rgba(239, 222, 190, 0.85) 35%, rgba(212, 175, 108, 0.35) 68%, rgba(245, 237, 224, 0) 90%);
+  opacity: 0;
+  transform: scale(0.45);
+  transition: opacity 900ms var(--ease-royal) 160ms, transform 1300ms var(--ease-royal) 160ms;
+}
+
+.gate-overlay.is-opening .gate-backlight,
+.gate-overlay.is-opened .gate-backlight {
+  opacity: 1;
+  transform: scale(1.85);
+}
+
+.gate-perspective {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+}
+
+.palace-door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1350ms cubic-bezier(0.22, 0.9, 0.24, 1) 340ms;
+}
+
+.door-left {
+  transform-origin: left center;
+}
+
+.door-right {
+  transform-origin: right center;
+}
+
+.gate-overlay.is-opening .door-left,
+.gate-overlay.is-opened .door-left {
+  transform: rotateY(-108deg);
+}
+
+.gate-overlay.is-opening .door-right,
+.gate-overlay.is-opened .door-right {
+  transform: rotateY(108deg);
+}
+
+/* Pearl-ivory cotton paper folio wings with subtle satin texture */
+.door-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 253, 249, 0.92), transparent 64%),
+    repeating-linear-gradient(90deg,
+      rgba(166, 131, 70, 0.025) 0px,
+      rgba(166, 131, 70, 0.025) 1px,
+      transparent 1px,
+      transparent 36px),
+    linear-gradient(155deg, #fbf7ef 0%, #f1e5d2 55%, #e6d6bf 100%);
+  box-shadow: inset 0 0 70px rgba(138, 104, 52, 0.14);
+}
+
+/* Sculpted curved cotton-paper arch border with antique gold trim */
+.door-arch-panel {
+  position: absolute;
+  top: 5.5%;
+  bottom: 5.5%;
+  left: 8%;
+  right: 8%;
+  border: 1.5px solid rgba(180, 140, 74, 0.55);
+  border-radius: 300px 300px 18px 18px;
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.55) 0%, rgba(246, 236, 219, 0.35) 100%);
+  box-shadow:
+    inset 0 0 0 10px rgba(251, 247, 239, 0.65),
+    inset 0 0 0 11px rgba(180, 140, 74, 0.25),
+    0 18px 42px rgba(112, 82, 38, 0.12);
+}
+
+.door-inner-filigree {
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(180, 140, 74, 0.22);
+  border-radius: 280px 280px 12px 12px;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(180, 140, 74, 0.14) 1px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* Champagne silk ribbon sash running horizontally across the folio */
+.door-ribbon-band {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 44px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg,
+      rgba(222, 198, 158, 0.18) 0%,
+      rgba(244, 229, 202, 0.85) 28%,
+      rgba(255, 249, 238, 0.95) 50%,
+      rgba(224, 198, 154, 0.82) 74%,
+      rgba(194, 160, 108, 0.22) 100%);
+  border-top: 1px solid rgba(180, 140, 74, 0.35);
+  border-bottom: 1px solid rgba(180, 140, 74, 0.35);
+  box-shadow: 0 8px 22px rgba(96, 68, 30, 0.1);
+}
+
+.door-seam-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, rgba(196, 156, 86, 0.65), #b88c42, rgba(196, 156, 86, 0.65), transparent);
+}
+
+.edge-left {
+  right: 0;
+  box-shadow: -3px 0 18px rgba(154, 114, 48, 0.22);
+}
+
+.edge-right {
+  left: 0;
+  box-shadow: 3px 0 18px rgba(154, 114, 48, 0.22);
+}
+
+/* Luminous pearl accents along the center seam */
+.door-brass-studs {
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.studs-left {
+  right: 20px;
+}
+
+.studs-right {
+  left: 20px;
+}
+
+.door-brass-studs span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f5ecdc 48%, #d4be98 85%, #a88d62 100%);
+  box-shadow: 0 2px 6px rgba(92, 66, 30, 0.28);
+}
+
+/* Center Split Crest & Antique Gold Wax Seal */
+.gate-trigger {
+  position: relative;
+  z-index: 5;
+  border: 0;
+  background: transparent;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  color: var(--ink-dark);
+}
+
+.gate-top-invocation {
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.95rem, 2.3vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--wine-rich);
+  transition: opacity 320ms ease, transform 420ms var(--ease-royal);
+}
+
+.medallion-stage {
+  position: relative;
+  width: clamp(190px, 42vw, 240px);
+  height: clamp(190px, 42vw, 240px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mandala-half {
+  position: absolute;
+  inset: 0;
+  transition: transform 1050ms cubic-bezier(0.22, 0.9, 0.24, 1) 180ms, opacity 700ms ease 520ms;
+}
+
+.mandala-half-left {
+  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+}
+
+.mandala-half-right {
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+}
+
+.mandala-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 12px rgba(154, 114, 48, 0.18));
+}
+
+.mandala-spin-slow {
+  transform-origin: 120px 120px;
+  animation: slowRotate 46s linear infinite;
+}
+
+@keyframes slowRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.burst-ring {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  border: 1.5px solid #b88c42;
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+/* Brushed Champagne-Gold Wax Seal (matches reference image) */
+.gate-clasp {
+  position: relative;
+  z-index: 2;
+  width: clamp(92px, 21vw, 114px);
+  height: clamp(92px, 21vw, 114px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 30% 28%, #f8e9c4 0%, #d9b46e 44%, #b58a42 82%, #8c6626 100%);
+  border: 2px solid rgba(255, 246, 224, 0.72);
+  box-shadow:
+    0 14px 32px rgba(96, 68, 30, 0.34),
+    0 0 0 7px rgba(255, 250, 240, 0.55),
+    inset 0 2px 5px rgba(255, 251, 238, 0.75),
+    inset 0 -4px 8px rgba(110, 78, 28, 0.45);
+  transition: transform 420ms var(--ease-royal), opacity 320ms ease;
+  animation: claspBreath 3s ease-in-out infinite;
+}
+
+.gate-clasp::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(94, 65, 22, 0.35);
+  box-shadow: inset 0 1px 2px rgba(255, 250, 235, 0.55);
+  pointer-events: none;
+}
+
+@keyframes claspBreath {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 14px 32px rgba(96, 68, 30, 0.34),
+      0 0 0 7px rgba(255, 250, 240, 0.55),
+      0 0 0 7px rgba(184, 140, 66, 0.35),
+      inset 0 2px 5px rgba(255, 251, 238, 0.75),
+      inset 0 -4px 8px rgba(110, 78, 28, 0.45);
+  }
+
+  50% {
+    transform: scale(1.045);
+    box-shadow:
+      0 18px 40px rgba(96, 68, 30, 0.4),
+      0 0 0 7px rgba(255, 250, 240, 0.75),
+      0 0 0 22px rgba(184, 140, 66, 0),
+      inset 0 2px 5px rgba(255, 251, 238, 0.85),
+      inset 0 -4px 8px rgba(110, 78, 28, 0.45);
+  }
+}
+
+.gate-trigger:hover .gate-clasp {
+  transform: scale(1.08);
+}
+
+.gate-monogram {
+  position: relative;
+  z-index: 1;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 3.4vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #4a2d0c;
+  text-shadow: 0 1px 0 rgba(255, 248, 226, 0.65);
+}
+
+.gate-couple {
+  font-family: var(--font-devanagari);
+  font-size: clamp(1.85rem, 5vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.25;
+  color: var(--wine-rich);
+  text-shadow: 0 2px 10px rgba(255, 252, 245, 0.9);
+  transition: opacity 320ms ease, transform 420ms var(--ease-royal);
+}
+
+.gate-cta-line {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(107, 30, 43, 0.35);
+  background: rgba(255, 252, 246, 0.86);
+  box-shadow: 0 8px 20px rgba(107, 75, 36, 0.12);
+  backdrop-filter: blur(8px);
+  transition: opacity 280ms ease, transform 380ms var(--ease-royal), background-color 200ms ease;
+}
+
+.gate-trigger:hover .gate-cta-line {
+  background: var(--wine-rich);
+  border-color: var(--wine-rich);
+}
+
+.gate-trigger:hover .cta-shimmer {
+  color: #fdf6ea;
+}
+
+.cta-shimmer {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--wine-rich);
+  transition: color 200ms ease;
+}
+
+/* Split & Shockwave on Open */
+.gate-overlay.is-opening .gate-top-invocation,
+.gate-overlay.is-opened .gate-top-invocation {
+  opacity: 0;
+  transform: translateY(-22px);
+}
+
+.gate-overlay.is-opening .gate-couple,
+.gate-overlay.is-opening .gate-cta-line,
+.gate-overlay.is-opened .gate-couple,
+.gate-overlay.is-opened .gate-cta-line {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.gate-overlay.is-opening .gate-clasp,
+.gate-overlay.is-opened .gate-clasp {
+  animation: none;
+  opacity: 0;
+  transform: scale(1.7);
+}
+
+.gate-overlay.is-opening .mandala-half-left,
+.gate-overlay.is-opened .mandala-half-left {
+  opacity: 0;
+  transform: translateX(-140px) rotate(-18deg) scale(1.12);
+}
+
+.gate-overlay.is-opening .mandala-half-right,
+.gate-overlay.is-opened .mandala-half-right {
+  opacity: 0;
+  transform: translateX(140px) rotate(18deg) scale(1.12);
+}
+
+.gate-overlay.is-opening .br-1 {
+  animation: shockwave 950ms var(--ease-royal) forwards;
+}
+
+.gate-overlay.is-opening .br-2 {
+  animation: shockwave 1200ms var(--ease-royal) 120ms forwards;
+}
+
+@keyframes shockwave {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+/* ==========================================================================
+   FULL-BLEED CINEMATIC INVITATION SCENES
+   ========================================================================== */
+.cinema-scroll {
+  position: relative;
+  z-index: 10;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.scene-bg {
+  position: absolute;
+  inset: -12% 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  transform: translate3d(0, var(--px-y, 0px), 0) scale(1.06);
+  transition: transform 80ms linear;
+}
+
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* SCENE 1: HERO REVEAL — Sculpted Pearl-Ivory Stationery */
+.scene-hero {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(68px, 11vh, 112px) 24px;
+  text-align: center;
+  background-color: #f4ece0;
+}
+
+.hero-bg-layer {
+  inset: 0;
+  background-image: url("assets/hero-desktop.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: none;
+}
+
+.hero-vignette {
+  background:
+    radial-gradient(ellipse 68% 72% at 50% 50%, rgba(251, 246, 237, 0.56) 0%, rgba(251, 246, 237, 0.14) 68%, transparent 100%);
+}
+
+.hero-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(86vw, 560px);
+  height: min(86vw, 560px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-halo svg {
+  width: 100%;
+  height: 100%;
+  animation: slowRotate 65s linear infinite reverse;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: min(72vw, 600px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-invocation {
+  margin: 0;
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--wine-rich);
+}
+
+.hero-blessing {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+  color: #5a463e;
+}
+
+.hero-names {
+  margin: 18px 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Warm antique-bronze & kumkum-wine metallic foil text over ivory hero */
+.scene-hero .foil-text {
+  background: linear-gradient(115deg,
+      #6b1e2b 0%,
+      #9f6d2c 28%,
+      #581520 52%,
+      #b6843c 76%,
+      #6b1e2b 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(107, 30, 43, 0.14));
+}
+
+.name-line {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 7.6vw, 4.9rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.name-parents {
+  margin: 4px 0 0;
+  max-width: min(74vw, 520px);
+  font-size: clamp(0.78rem, 1.45vw, 0.9rem);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #46342e;
+}
+
+.hero-weds {
+  margin: 10px 0 6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+  color: var(--wine-rich);
+  line-height: 1.2;
+}
+
+.hero-date-line {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(72vw, 390px);
+}
+
+.thin-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a68346, transparent);
+}
+
+.hero-date-text {
+  font-family: var(--font-num), var(--font-devanagari);
+  font-size: clamp(1.08rem, 2.4vw, 1.42rem);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--wine-rich);
+  white-space: nowrap;
+}
+
+.hero-place {
+  margin: 8px 0 0;
+  font-family: var(--font-num), var(--font-devanagari);
+  font-size: clamp(0.8rem, 1.55vw, 0.92rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #4e3a33;
+}
+
+.scene-hero .scroll-cue {
+  color: var(--gold-deep);
+}
+
+.scene-hero .scroll-cue-line {
+  background: linear-gradient(180deg, transparent, var(--gold-deep));
+}
+
+/* Choreographed reveal when doors open */
+.choreo {
+  opacity: 0;
+  transform: translateY(34px) scale(0.97);
+  filter: blur(6px);
+  transition:
+    opacity 1100ms var(--ease-royal),
+    transform 1200ms var(--ease-royal),
+    filter 1100ms var(--ease-royal);
+}
+
+body.revealed .choreo {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+body.revealed .d1 {
+  transition-delay: 120ms;
+}
+
+body.revealed .d2 {
+  transition-delay: 260ms;
+}
+
+body.revealed .d3 {
+  transition-delay: 420ms;
+}
+
+body.revealed .d4 {
+  transition-delay: 640ms;
+}
+
+body.revealed .d5 {
+  transition-delay: 780ms;
+}
+
+body.revealed .d6 {
+  transition-delay: 980ms;
+}
+
+.scroll-cue {
+  margin-top: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold-light);
+  opacity: 0.8;
+}
+
+.scroll-cue-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, transparent, var(--gold-light));
+  animation: cueDrop 2.2s ease-in-out infinite;
+}
+
+@keyframes cueDrop {
+
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.35;
+    transform-origin: top;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+    transform-origin: top;
+  }
+}
+
+/* SCENE 2: SILK PAPER + LIVE MUHURAT */
+.scene-silk {
+  padding: clamp(68px, 10vw, 140px) 16px;
+  background: #fcf2e3;
+  color: var(--ink-dark);
+  text-align: center;
+}
+
+.silk-ornament {
+  width: min(68vw, 220px);
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.silk-ornament span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(166, 131, 70, 0.6), transparent);
+}
+
+.silk-ornament i {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.silk-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.silk-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.silk-quote {
+  margin: 12px 0 0;
+  font-family: var(--font-devanagari);
+  font-style: normal;
+  font-size: clamp(0.98rem, 2.1vw, 1.48rem);
+  line-height: 1.62;
+  letter-spacing: 0;
+  color: var(--wine-rich);
+  max-width: 30ch;
+}
+
+.muhurat-clock {
+  margin: 40px 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 42px);
+}
+
+.clock-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 58px;
+}
+
+.clock-num {
+  font-family: var(--font-num);
+  font-size: clamp(2.1rem, 5.2vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--wine-rich);
+}
+
+.clock-lbl {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.clock-sep {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  margin-bottom: 18px;
+}
+
+.silk-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border: 1px solid rgba(107, 30, 43, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--wine-rich);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 200ms ease, color 200ms ease, transform 150ms ease;
+}
+
+.silk-link-btn:hover {
+  background: var(--wine-rich);
+  color: var(--silk);
+  transform: translateY(-2px);
+}
+
+/* SCENE 3: SCROLL-DRAWN GOLDEN THREAD OF CEREMONIES */
+.scene-ceremonies {
+  padding: clamp(88px, 12vw, 150px) 24px;
+  background:
+    radial-gradient(circle at 50% 10%, #44131e 0%, #240910 55%, #160509 100%);
+  text-align: center;
+}
+
+.gold-kicker {
+  margin: 0;
+  font-family: var(--font-devanagari);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold-light);
+}
+
+.scene-heading {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5.6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.scene-sub {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ink-light-soft);
+}
+
+.thread-container {
+  position: relative;
+  max-width: 880px;
+  margin: 64px auto 0;
+  padding-block: 12px;
+}
+
+.golden-thread-svg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 12px;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ritual-stream {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 7vw, 76px);
+}
+
+.ritual-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.ritual-dot {
+  grid-column: 2;
+  width: 14px;
+  height: 14px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--noir);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 0 6px rgba(207, 165, 91, 0.08);
+  transition: background-color 500ms ease, box-shadow 600ms ease, transform 500ms var(--ease-royal);
+}
+
+.ritual-item.is-lit .ritual-dot {
+  background: var(--gold-light);
+  box-shadow:
+    0 0 18px rgba(246, 227, 182, 0.9),
+    0 0 0 10px rgba(207, 165, 91, 0.16);
+  transform: scale(1.2);
+}
+
+.ritual-content {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 800ms var(--ease-royal), transform 900ms var(--ease-royal);
+}
+
+.ritual-item.is-lit .ritual-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ritual-item:nth-child(odd) .ritual-content {
+  grid-column: 1;
+  text-align: right;
+}
+
+.ritual-item:nth-child(even) .ritual-content {
+  grid-column: 3;
+  text-align: left;
+}
+
+.ritual-day {
+  margin: 0;
+  font-family: var(--font-num), var(--font-devanagari);
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold);
+}
+
+.ritual-name {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #fdf4e4;
+}
+
+.ritual-detail {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-light-soft);
+}
+
+.ritual-attire {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--gold-light);
+}
+
+/* Groom (Left) & Bride (Right) Arch Portals Pair */
+.cinematic-pair {
+  max-width: 780px;
+  margin: clamp(72px, 10vw, 120px) auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 5vw, 54px);
+  align-items: start;
+}
+
+.arch-portal {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  will-change: transform;
+}
+
+.arch-portal-media {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 260px 260px 4px 4px;
+  overflow: hidden;
+  border: 1.5px solid rgba(246, 227, 182, 0.42);
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.52);
+  background: var(--wine-deep);
+}
+
+.arch-portal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portal-groom {
+  object-position: center 22%;
+}
+
+.portal-bride {
+  object-position: center 32%;
+}
+
+.portal-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.portal-role {
+  font-family: var(--font-devanagari);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--gold);
+}
+
+.portal-name {
+  font-family: var(--font-devanagari);
+  font-size: clamp(1rem, 2.6vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--gold-light);
+}
+
+.portal-offset {
+  margin-top: 0;
+}
+
+/* SCENE 4: FINALE — VENUE, BLESSINGS & RSVP */
+.scene-finale {
+  min-height: 92dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(92px, 12vw, 148px) 24px;
+  text-align: center;
+}
+
+.finale-vignette {
+  background:
+    linear-gradient(180deg, rgba(22, 5, 9, 0.92) 0%, rgba(28, 8, 13, 0.72) 50%, rgba(16, 4, 7, 0.94) 100%);
+}
+
+.finale-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.finale-address {
+  margin: 14px 0 0;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  line-height: 1.4;
+  color: #fdf4e4;
+}
+
+.finale-note {
+  margin: 12px 0 0;
+  max-width: 48ch;
+  font-size: 0.9rem;
+  color: var(--ink-light-soft);
+}
+
+.palette-inline {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.pal-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pal-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 227, 182, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.pal-label {
+  font-size: 0.74rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(251, 243, 228, 0.8);
+}
+
+.finale-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.luxe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 180ms ease, background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.luxe-btn:active {
+  transform: scale(0.97);
+}
+
+.luxe-btn-gold {
+  background: linear-gradient(120deg, #c69646, #f0d79c, #c69646);
+  background-size: 180% auto;
+  color: #1f0a0f;
+}
+
+.luxe-btn-gold:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+}
+
+.luxe-btn-ghost {
+  background: transparent;
+  border-color: rgba(246, 227, 182, 0.42);
+  color: var(--ink-light);
+}
+
+.luxe-btn-ghost:hover {
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+}
+
+.luxe-btn-solid {
+  background: var(--wine-rich);
+  border-color: rgba(246, 227, 182, 0.25);
+  color: #fdf4e4;
+}
+
+.luxe-btn-solid:hover {
+  background: #842535;
+}
+
+.btn-wide {
+  width: 100%;
+}
+
+.ornament-rule {
+  margin: 44px auto 34px;
+  width: min(80vw, 260px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--gold-light);
+}
+
+.ornament-rule span {
+  flex: 1;
+  height: 1px;
+  background: var(--gold-line);
+}
+
+.compliments-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hosts-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  color: #fdf4e4;
+}
+
+.family-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  font-size: 0.84rem;
+}
+
+.family-contacts a {
+  color: var(--ink-light-soft);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(207, 165, 91, 0.3);
+  padding-bottom: 2px;
+}
+
+.family-contacts a:hover {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+}
+
+.finale-hashtag {
+  margin: 14px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold-light);
+}
+
+/* Scroll Reveal Utilities */
+.reveal-rise {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 850ms var(--ease-royal), transform 950ms var(--ease-royal);
+}
+
+.reveal-rise.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-mask {
+  opacity: 0;
+  clip-path: inset(0 50% 0 50%);
+  transition: opacity 900ms ease, clip-path 1200ms var(--ease-royal);
+}
+
+.reveal-mask.in-view {
+  opacity: 1;
+  clip-path: inset(0 0% 0 0%);
+}
+
+/* Slide-up RSVP Drawer */
+.rsvp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.rsvp-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 3, 6, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.rsvp-drawer {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 520px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 28px 26px 32px;
+  border-radius: 20px 20px 0 0;
+  border-top: 1px solid var(--gold-line);
+  background: linear-gradient(180deg, #320e16 0%, #1d070c 100%);
+  box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.7);
+  animation: drawerUp 400ms var(--ease-royal);
+}
+
+@keyframes drawerUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.rsvp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(207, 165, 91, 0.22);
+}
+
+.rsvp-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--gold-light);
+}
+
+.rsvp-form {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.r-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr;
+  gap: 12px;
+}
+
+.r-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.r-field label {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.opt {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-light-soft);
+}
+
+.r-field input,
+.r-field select,
+.r-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(207, 165, 91, 0.32);
+  background: rgba(255, 248, 236, 0.06);
+  color: #fdf4e4;
+  font-size: 1rem;
+}
+
+.r-field select option {
+  background: #240910;
+  color: #fdf4e4;
+}
+
+.r-field input:focus,
+.r-field select:focus,
+.r-field textarea:focus {
+  outline: none;
+  border-color: var(--gold-light);
+  background: rgba(255, 248, 236, 0.11);
+}
+
+.r-err {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #ff9c9c;
+}
+
+.r-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.r-toggle label {
+  position: relative;
+  cursor: pointer;
+}
+
+.r-toggle input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+}
+
+.r-toggle span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(207, 165, 91, 0.35);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-light-soft);
+  transition: all 180ms ease;
+}
+
+.r-toggle input:checked+span {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1f0a0f;
+  font-weight: 600;
+}
+
+.r-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.r-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(207, 165, 91, 0.24);
+  font-size: 0.76rem;
+  color: var(--ink-light);
+  cursor: pointer;
+}
+
+.r-check input {
+  accent-color: var(--gold);
+  margin: 0;
+}
+
+.rsvp-done {
+  padding-block: 24px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.done-devanagari {
+  margin: 0;
+  font-family: var(--font-devanagari);
+  font-size: 2rem;
+  color: var(--gold-light);
+}
+
+.done-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: #fdf4e4;
+}
+
+.done-sub {
+  margin: 0;
+  color: var(--ink-light-soft);
+  max-width: 34ch;
+}
+
+/* Mobile Layout */
+@media (max-width: 720px) {
+  .hero-bg-layer {
+    background-image: url("assets/hero-mobile.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .scene-hero {
+    padding: clamp(78px, 14vh, 120px) 28px;
+  }
+
+  .hero-content {
+    max-width: 76vw;
+  }
+
+  .name-line {
+    font-size: clamp(2.25rem, 9.5vw, 3.2rem);
+  }
+
+  .name-parents {
+    max-width: 72vw;
+    font-size: 0.76rem;
+  }
+
+  .scene-silk {
+    padding-inline: 16px;
+  }
+
+  .silk-kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--gold-deep);
+  }
+
+  .silk-quote {
+    margin-top: 12px;
+    font-size: clamp(0.98rem, 4vw, 1.14rem);
+    line-height: 1.65;
+    max-width: 32ch;
+  }
+
+  .muhurat-clock {
+    margin: 30px 0 26px;
+    gap: 10px;
+  }
+
+  .clock-unit {
+    min-width: 50px;
+  }
+
+  .clock-num {
+    font-size: clamp(1.75rem, 6.8vw, 2.3rem);
+  }
+
+  .clock-sep {
+    width: 5px;
+    height: 5px;
+    margin-bottom: 14px;
+  }
+
+  .golden-thread-svg {
+    left: 20px;
+    transform: none;
+  }
+
+  .ritual-item {
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+  }
+
+  .ritual-dot {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ritual-item:nth-child(odd) .ritual-content,
+  .ritual-item:nth-child(even) .ritual-content {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .cinematic-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 100%;
+    padding-inline: 4px;
+  }
+
+  .portal-offset {
+    margin-top: 0;
+  }
+
+  .r-row,
+  .r-checks {
+    grid-template-columns: 1fr;
+  }
+
+  .door-arch-panel {
+    left: 7%;
+    right: 7%;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  .foil-text,
+  .mandala-spin-slow,
+  .hero-halo svg,
+  .gate-clasp,
+  .scroll-cue-line {
+    animation: none !important;
+  }
+
+  .choreo,
+  .reveal-rise,
+  .reveal-mask,
+  .ritual-content {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .palace-door,
+  .mandala-half,
+  .gate-overlay,
+  .gate-backlight {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ==========================================================================
+   INDIAN WEDDING CARD COVER — maroon silk doors, gold zari, jharokha arch,
+   jaali lattice, paisley corners & marigold toran
+   (overrides earlier gate styles)
+   ========================================================================== */
+.gate-overlay {
+  background: #240610;
+}
+
+.gate-backlight {
+  background:
+    radial-gradient(circle at 50% 52%, rgba(255, 236, 184, 1) 0%, rgba(232, 186, 98, 0.78) 30%, rgba(120, 36, 52, 0.4) 62%, rgba(36, 6, 16, 0) 85%);
+}
+
+/* Marigold toran */
+.gate-toran {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  z-index: 4;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='64' viewBox='0 0 56 64'%3E%3Cpath d='M0 3 Q28 14 56 3' stroke='%23d9b062' stroke-width='1.6' fill='none'/%3E%3Ccircle cx='28' cy='19' r='7' fill='%23e8921f'/%3E%3Ccircle cx='28' cy='19' r='3.6' fill='%23f7bf55'/%3E%3Cpath d='M28 27 L22 46 Q28 52 34 46 Z' fill='%23b9852f'/%3E%3Ccircle cx='28' cy='54' r='3' fill='%23f2d89c'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: top center;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+  transition: opacity 500ms ease, transform 800ms var(--ease-royal);
+}
+
+.gate-overlay.is-opening .gate-toran,
+.gate-overlay.is-opened .gate-toran {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+/* Maroon silk door */
+.door-surface {
+  background:
+    repeating-linear-gradient(45deg, rgba(240, 215, 156, 0.035) 0, rgba(240, 215, 156, 0.035) 1px, transparent 1px, transparent 6px),
+    radial-gradient(ellipse at 50% 38%, #701527 0%, #4d0d1b 52%, #2b0711 100%);
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.55);
+}
+
+/* Gold zari border running round the outer edge */
+.door-zari-frame {
+  position: absolute;
+  inset: 16px 0 16px 16px;
+  border: 1.5px solid rgba(217, 176, 98, 0.7);
+  border-right: 0;
+  box-shadow: inset 0 0 0 7px transparent, inset 0 0 0 8px rgba(217, 176, 98, 0.3);
+  pointer-events: none;
+}
+
+.door-right .door-zari-frame {
+  inset: 16px 16px 16px 0;
+  border: 1.5px solid rgba(217, 176, 98, 0.7);
+  border-left: 0;
+}
+
+/* Jharokha dome — the two halves meet at the seam to form one arch */
+.door-arch-panel {
+  position: absolute;
+  top: 9%;
+  bottom: 9%;
+  left: 11%;
+  right: 0;
+  border: 2px solid #d9b062;
+  border-right: 0;
+  border-radius: 100% 0 0 0 / 40% 0 0 0;
+  background: linear-gradient(180deg, rgba(20, 2, 8, 0.32), rgba(20, 2, 8, 0.06));
+  box-shadow:
+    inset 0 0 0 7px rgba(36, 6, 16, 0.55),
+    inset 0 0 0 8px rgba(217, 176, 98, 0.4);
+}
+
+.door-right .door-arch-panel {
+  left: 0;
+  right: 11%;
+  border: 2px solid #d9b062;
+  border-left: 0;
+  border-radius: 0 100% 0 0 / 0 40% 0 0;
+}
+
+.door-arch-inner {
+  position: absolute;
+  inset: 18px 0 18px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 176, 98, 0.32);
+  border-right: 0;
+  border-radius: 100% 0 0 0 / 40% 0 0 0;
+}
+
+.door-right .door-arch-inner {
+  inset: 18px 18px 18px 0;
+  border: 1px solid rgba(217, 176, 98, 0.32);
+  border-left: 0;
+  border-radius: 0 100% 0 0 / 0 40% 0 0;
+}
+
+.door-jaali {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M15 0 L30 15 L15 30 L0 15 Z' fill='none' stroke='%23d9b062' stroke-opacity='.26'/%3E%3Ccircle cx='15' cy='15' r='1.7' fill='%23d9b062' fill-opacity='.4'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(ellipse at 50% 46%, #000 0%, rgba(0, 0, 0, 0.55) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse at 50% 46%, #000 0%, rgba(0, 0, 0, 0.55) 70%, transparent 100%);
+}
+
+/* Paisley (kairi) corner ornaments */
+.door-kairi {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23d9b062' stroke-width='1.4'%3E%3Cpath d='M10 62 C4 36 22 12 54 8 C64 7 66 17 58 21 C47 26 45 37 51 45 C57 54 47 64 33 64 C23 64 14 64 10 62 Z'/%3E%3Cpath d='M19 55 C17 39 29 23 47 19' stroke-opacity='.6'/%3E%3Ccircle cx='55' cy='14' r='2' fill='%23d9b062'/%3E%3Ccircle cx='38' cy='46' r='3' stroke-opacity='.7'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.kairi-tl {
+  top: 28px;
+  left: 28px;
+}
+
+.kairi-bl {
+  bottom: 28px;
+  left: 28px;
+  transform: scaleY(-1);
+}
+
+.kairi-tr {
+  top: 28px;
+  right: 28px;
+  transform: scaleX(-1);
+}
+
+.kairi-br {
+  bottom: 28px;
+  right: 28px;
+  transform: scale(-1, -1);
+}
+
+.door-seam-edge {
+  width: 4px;
+  background: linear-gradient(180deg, transparent 2%, #f2d89a 18%, #c89a4c 50%, #f2d89a 82%, transparent 98%);
+}
+
+.edge-left {
+  box-shadow: -3px 0 18px rgba(232, 186, 98, 0.45);
+}
+
+.edge-right {
+  box-shadow: 3px 0 18px rgba(232, 186, 98, 0.45);
+}
+
+/* Text over maroon */
+.gate-trigger {
+  color: #fbeed0;
+  gap: 14px;
+}
+
+.gate-top-invocation {
+  color: #f6e3b6;
+  font-weight: 500;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.gate-couple {
+  color: #fdf1d6;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7), 0 0 22px rgba(232, 186, 98, 0.2);
+}
+
+.mandala-svg {
+  filter: drop-shadow(0 0 10px rgba(232, 186, 98, 0.35));
+}
+
+/* Maroon lac seal with gold ring */
+.gate-clasp {
+  background: radial-gradient(circle at 32% 28%, #a02a3f 0%, #6b1424 56%, #3a0912 100%);
+  border: 2px solid #e5c47c;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.65),
+    0 0 0 7px rgba(217, 176, 98, 0.18),
+    inset 0 2px 5px rgba(255, 224, 170, 0.35),
+    inset 0 -4px 8px rgba(20, 2, 8, 0.55);
+}
+
+.gate-clasp::after {
+  border: 1px solid rgba(229, 196, 124, 0.7);
+  box-shadow: none;
+}
+
+.gate-monogram {
+  color: #f6e3b6;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.gate-cta-line {
+  border: 1px solid #e5c47c;
+  background: rgba(36, 6, 16, 0.6);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+.cta-shimmer {
+  color: #f6e3b6;
+}
+
+.gate-trigger:hover .gate-cta-line {
+  background: linear-gradient(120deg, #c69646, #f0d79c, #c69646);
+  border-color: #f0d79c;
+}
+
+.gate-trigger:hover .cta-shimmer {
+  color: #2a0710;
+}
+
+@media (max-width: 720px) {
+  .door-kairi {
+    display: none;
+  }
+
+  .gate-toran {
+    height: 52px;
+    background-size: 44px 52px;
+  }
+
+  .door-arch-panel {
+    left: 8%;
+  }
+
+  .door-right .door-arch-panel {
+    right: 8%;
+    left: 0;
+  }
+
+  .door-zari-frame {
+    inset: 10px 0 10px 10px;
+  }
+
+  .door-right .door-zari-frame {
+    inset: 10px 10px 10px 0;
+  }
+}
+
+/* ==========================================================================
+   WESTERN ENVELOPE REVEAL — ivory envelope, champagne-gold wax seal,
+   3D flap, letter slides out (overrides all earlier gate styles)
+   ========================================================================== */
+.gate-overlay {
+  background:
+    radial-gradient(ellipse at 50% 38%, #fcf8f0 0%, #f4eadb 55%, #e8dabf 100%);
+  transition: opacity 500ms ease, visibility 0s linear 0s;
+}
+
+.gate-overlay.is-opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 750ms ease, visibility 0s linear 750ms;
+}
+
+.gate-backlight,
+.gate-toran,
+.gate-perspective {
+  display: none;
+}
+
+.gate-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.gate-sprig {
+  position: absolute;
+  z-index: 2;
+  width: clamp(150px, 26vw, 300px);
+  height: clamp(150px, 26vw, 300px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.sprig-tl {
+  top: -6px;
+  left: -6px;
+  transform: rotate(-90deg) scaleY(-1);
+}
+
+.sprig-br {
+  bottom: -6px;
+  right: -6px;
+  transform: rotate(90deg) scaleY(-1);
+}
+
+.gate-trigger {
+  z-index: 5;
+  gap: 22px;
+  padding: 24px 16px;
+  color: #4a2a20;
+}
+
+.gate-top-invocation {
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.92rem, 2.2vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--wine-rich);
+  text-shadow: none;
+}
+
+/* Envelope */
+.env {
+  position: relative;
+  display: block;
+  width: min(88vw, 560px);
+  aspect-ratio: 3 / 2;
+  perspective: 1600px;
+  margin-top: clamp(4px, 1.5vw, 14px);
+  transition: transform 700ms var(--ease-royal);
+}
+
+.gate-trigger:hover .env,
+.gate-trigger:focus-visible .env {
+  transform: translateY(-6px);
+}
+
+.env>span {
+  position: absolute;
+  display: block;
+}
+
+.env-shadow {
+  left: 6%;
+  right: 6%;
+  bottom: -26px;
+  height: 38px;
+  background: radial-gradient(ellipse at center, rgba(84, 58, 22, 0.38), transparent 70%);
+  filter: blur(9px);
+  z-index: 0;
+}
+
+.env-back {
+  inset: 0;
+  z-index: 1;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #e8dac0 0%, #e0d0b2 100%);
+  box-shadow:
+    0 34px 60px -26px rgba(84, 58, 22, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.env-front {
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.env-front svg,
+.flap-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.env-flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 62.5%;
+  z-index: 5;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 850ms cubic-bezier(0.5, 0.02, 0.2, 1) 260ms, z-index 0s linear 580ms;
+}
+
+.flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flap-inner {
+  transform: rotateX(180deg);
+}
+
+/* Wax seal */
+.env-seal {
+  left: 50%;
+  top: 62.5%;
+  z-index: 7;
+  width: clamp(66px, 15.5vw, 90px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 0 rgba(255, 246, 214, 0.5));
+  animation: sealGlow 3.4s ease-in-out infinite;
+}
+
+.env-seal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes sealGlow {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.045);
+  }
+}
+
+@keyframes sealPeel {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+
+  35% {
+    transform: translate(-50%, -54%) scale(1.16) rotate(-5deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-46%, -4%) scale(0.78) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+/* Letter */
+.env-card {
+  left: 7%;
+  right: 7%;
+  top: 9%;
+  height: 86%;
+  z-index: 2;
+  background: linear-gradient(180deg, #fffdf8 0%, #f8f0e0 100%);
+  border: 1px solid rgba(190, 150, 80, 0.5);
+  box-shadow: 0 10px 26px rgba(80, 55, 20, 0.18);
+  transition: transform 1000ms var(--ease-royal) 850ms;
+}
+
+.env-card-frame {
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 7%;
+  text-align: center;
+  border: 1px solid rgba(190, 150, 80, 0.5);
+  box-shadow: inset 0 0 0 4px #fffdf8, inset 0 0 0 5px rgba(190, 150, 80, 0.28);
+}
+
+.ec-kicker {
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.72rem, 1.9vw, 0.88rem);
+  font-weight: 500;
+  color: var(--gold-deep);
+}
+
+.ec-names {
+  font-family: var(--font-devanagari);
+  font-size: clamp(1.2rem, 4.8vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--wine-rich);
+}
+
+.ec-rule {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 46%;
+}
+
+.ec-rule::before,
+.ec-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b8924a);
+}
+
+.ec-rule::after {
+  background: linear-gradient(90deg, #b8924a, transparent);
+}
+
+.ec-rule i {
+  width: 6px;
+  height: 6px;
+  background: #b8924a;
+  transform: rotate(45deg);
+}
+
+.ec-date {
+  font-family: var(--font-num);
+  font-size: clamp(0.68rem, 1.9vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--gold-deep);
+}
+
+/* Couple names and CTA beneath */
+.gate-couple {
+  font-family: var(--font-devanagari);
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--wine-rich);
+  text-shadow: none;
+}
+
+.gate-cta-line {
+  padding: 10px 30px;
+  border: 1px solid rgba(107, 30, 43, 0.4);
+  background: rgba(255, 252, 246, 0.8);
+  box-shadow: 0 8px 20px rgba(107, 75, 36, 0.12);
+}
+
+.cta-shimmer {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: var(--wine-rich);
+}
+
+.gate-trigger:hover .gate-cta-line {
+  background: var(--wine-rich);
+  border-color: var(--wine-rich);
+}
+
+.gate-trigger:hover .cta-shimmer {
+  color: #fdf6ea;
+}
+
+/* Opening choreography */
+.gate-overlay.is-opening .env-seal {
+  animation: sealPeel 650ms cubic-bezier(0.3, 0.7, 0.3, 1) forwards;
+}
+
+.gate-overlay.is-opening .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.gate-overlay.is-opening .env-card {
+  transform: translateY(-52%);
+}
+
+.gate-overlay.is-opening .gate-top-invocation,
+.gate-overlay.is-opening .gate-couple,
+.gate-overlay.is-opening .gate-cta-line {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms ease, transform 380ms ease;
+}
+
+.gate-overlay.is-opened .env {
+  transform: scale(1.14);
+  transition: transform 900ms var(--ease-royal);
+}
+
+@media (max-width: 720px) {
+  .gate-trigger {
+    gap: 18px;
+  }
+
+  .env-card-frame {
+    padding-top: 6%;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .env-seal {
+    animation: none !important;
+  }
+
+  .env-flap,
+  .env-card,
+  .env {
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Botanical corner sprigs — branch grows from the corner toward the centre */
+.gate-sprig {
+  width: clamp(170px, 30vw, 360px);
+  height: clamp(170px, 30vw, 360px);
+  opacity: 0.95;
+}
+
+.sprig-tl {
+  top: 0;
+  left: 0;
+  transform: rotate(90deg);
+}
+
+.sprig-br {
+  bottom: 0;
+  right: 0;
+  transform: rotate(-90deg);
+}
+
+@media (max-width: 720px) {
+  .gate-sprig {
+    width: 38vw;
+    height: 38vw;
+    opacity: 0.8;
+  }
+}
+
+/* ==========================================================================
+   SCENE 4 FINALE REDESIGN — Luminous Pearl-Ivory Paper, Gold Botanical Wash &
+   Structured Editorial Marathi Family Hierarchy
+   ========================================================================== */
+.scene-finale {
+  position: relative;
+  min-height: auto;
+  padding: clamp(72px, 10vw, 130px) clamp(16px, 4vw, 36px);
+  background: linear-gradient(180deg, #faf5eb 0%, #f5ecdc 55%, #efe2cc 100%);
+  color: var(--ink-dark);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.finale-paper-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/marble-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.finale-sheet {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 880px);
+  margin: 0 auto;
+  padding: clamp(36px, 6vw, 68px) clamp(20px, 5vw, 60px);
+  background: rgba(255, 253, 248, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(184, 146, 74, 0.45);
+  box-shadow:
+    inset 0 0 0 6px rgba(255, 253, 248, 0.7),
+    inset 0 0 0 7px rgba(184, 146, 74, 0.24),
+    0 28px 70px -24px rgba(92, 66, 28, 0.2);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.finale-kicker {
+  margin: 0;
+  font-family: var(--font-devanagari);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-deep);
+}
+
+.finale-title {
+  margin: 10px 0 0;
+  font-family: var(--font-devanagari);
+  font-size: clamp(1.95rem, 4.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--wine-rich);
+}
+
+.scene-finale .finale-address {
+  margin: 12px 0 0;
+  font-style: normal;
+  font-family: var(--font-devanagari);
+  font-size: clamp(1rem, 2.1vw, 1.2rem);
+  line-height: 1.6;
+  color: #3f2d27;
+}
+
+.scene-finale .finale-note {
+  margin: 10px auto 0;
+  max-width: 52ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #69534a;
+}
+
+.scene-finale .finale-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.finale-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 160ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.finale-btn:active {
+  transform: scale(0.97);
+}
+
+.finale-btn-primary {
+  background: var(--wine-rich);
+  border-color: var(--wine-rich);
+  color: #fffaf0;
+}
+
+.finale-btn-primary:hover {
+  background: #52141f;
+  transform: translateY(-2px);
+}
+
+.finale-btn-outline {
+  background: rgba(255, 252, 246, 0.85);
+  border-color: rgba(166, 131, 70, 0.55);
+  color: #46322b;
+}
+
+.finale-btn-outline:hover {
+  border-color: var(--wine-rich);
+  color: var(--wine-rich);
+}
+
+.finale-btn-gold {
+  background: linear-gradient(120deg, #c69646, #ebd298, #c69646);
+  background-size: 180% auto;
+  color: #24110c;
+}
+
+.finale-btn-gold:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+}
+
+/* Diamond & Hairline Divider */
+.finale-divider {
+  margin: 34px auto;
+  width: min(76%, 300px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.finale-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 146, 74, 0.55), transparent);
+}
+
+.finale-divider i {
+  width: 7px;
+  height: 7px;
+  background: #b8924a;
+  transform: rotate(45deg);
+}
+
+/* Lead Host (आपले विनीत) */
+.vineet-block {
+  margin-bottom: 22px;
+}
+
+.vineet-lead {
+  margin: 8px 0 0;
+  font-family: var(--font-devanagari);
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--wine-rich);
+}
+
+.vineet-note {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #69534a;
+}
+
+/* Balanced 2-Column Family Couples Grid */
+.couples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.couple-cell {
+  padding: 9px 12px;
+  border-bottom: 1px dashed rgba(184, 146, 74, 0.34);
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.88rem, 1.7vw, 1rem);
+  line-height: 1.45;
+  color: #35241f;
+}
+
+/* Center odd 9th item neatly across both columns on desktop */
+.couple-cell:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.special-member {
+  margin: 18px 0 0;
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.95rem, 1.9vw, 1.08rem);
+  font-weight: 600;
+  color: var(--wine-rich);
+}
+
+/* Side-by-Side Kids Callout Cards */
+.kids-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kid-card {
+  padding: 14px 16px;
+  background: rgba(251, 246, 236, 0.85);
+  border: 1px solid rgba(184, 146, 74, 0.4);
+  border-radius: 6px;
+}
+
+.kid-card-title {
+  margin: 0;
+  font-family: var(--font-devanagari);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--wine-rich);
+}
+
+.kid-card-names {
+  margin: 4px 0 0;
+  font-family: var(--font-devanagari);
+  font-size: 0.9rem;
+  color: #3f2d27;
+}
+
+/* Senders (प्रेषक) & Clickable Phone Pills */
+.senders-names {
+  margin: 10px auto 0;
+  max-width: 680px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.92rem, 1.8vw, 1.04rem);
+  line-height: 1.55;
+  color: #35241f;
+}
+
+.sender-dot {
+  color: #b8924a;
+  font-weight: 700;
+}
+
+.senders-address {
+  margin: 8px 0 0;
+  font-family: var(--font-devanagari);
+  font-size: 0.9rem;
+  color: #69534a;
+}
+
+.phone-pills {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.phone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(107, 30, 43, 0.28);
+  background: rgba(255, 253, 248, 0.95);
+  color: var(--wine-rich);
+  font-family: var(--font-num);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.phone-pill:hover {
+  background: var(--wine-rich);
+  border-color: var(--wine-rich);
+  color: #fffaf0;
+}
+
+.closing-family-line {
+  margin: 22px 0 0;
+  font-family: var(--font-devanagari);
+  font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+  font-weight: 600;
+  color: var(--wine-rich);
+}
+
+.scene-finale .finale-hashtag {
+  margin: 8px 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+@media (max-width: 720px) {
+  .finale-sheet {
+    padding: 32px 16px;
+  }
+
+  .couples-grid,
+  .kids-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .couple-cell:last-child:nth-child(odd) {
+    max-width: none;
+  }
+
+  .senders-names {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sender-dot {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   PINTEREST-GRADE EDITORIAL REVEAL SUITE
+   Layered vellum backing, dappled morning sunlight, marble-lined arched flap,
+   champagne silk ribbon, pressed baby's-breath sprig & molten gold wax seal
+   ========================================================================== */
+.gate-overlay {
+  background: #f2e8d8;
+  transition: opacity 650ms ease, visibility 0s linear 0s;
+}
+
+.gate-overlay.is-opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 820ms ease, visibility 0s linear 820ms;
+}
+
+/* Photographic cotton/botanical backdrop */
+.pin-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("assets/marble-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.52;
+  filter: saturate(0.92) brightness(1.03);
+  pointer-events: none;
+}
+
+/* Soft dappled morning window sunlight diagonal shadows */
+.pin-sunlight {
+  position: absolute;
+  inset: -15%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      122deg,
+      rgba(128, 96, 52, 0.09) 0%,
+      rgba(255, 250, 238, 0.24) 18%,
+      rgba(128, 96, 52, 0.1) 34%,
+      rgba(255, 251, 242, 0.28) 54%,
+      rgba(128, 96, 52, 0.11) 70%,
+      rgba(255, 250, 238, 0.18) 88%,
+      rgba(128, 96, 52, 0.08) 100%
+    );
+  filter: blur(18px);
+  animation: sunlightBreathe 11s ease-in-out infinite alternate;
+}
+
+@keyframes sunlightBreathe {
+  from { transform: translate3d(-1.5%, -1%, 0); opacity: 0.85; }
+  to { transform: translate3d(1.5%, 1%, 0); opacity: 1; }
+}
+
+.pin-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .44 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.gate-trigger {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(22px, 4vh, 34px);
+  padding: 28px 16px;
+}
+
+.pin-header,
+.pin-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: opacity 420ms ease, transform 480ms var(--ease-royal);
+}
+
+.gate-top-invocation {
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+  font-weight: 500;
+  color: var(--wine-rich);
+}
+
+.pin-kicker {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* Layered Stationery Suite */
+.pin-suite {
+  position: relative;
+  display: block;
+  width: min(86vw, 500px);
+  aspect-ratio: 3 / 2.02;
+  transition: transform 700ms var(--ease-royal);
+}
+
+.gate-trigger:hover .pin-suite,
+.gate-trigger:focus-visible .pin-suite {
+  transform: translateY(-5px) scale(1.01);
+}
+
+/* Tilted frosted vellum sheet peeking behind envelope */
+.pin-backing {
+  position: absolute;
+  inset: -4% -5% 2% -4%;
+  border-radius: 6px;
+  transform: rotate(-5.2deg);
+  background: linear-gradient(145deg, rgba(255, 253, 249, 0.76), rgba(235, 223, 202, 0.56));
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 22px 46px -18px rgba(84, 58, 24, 0.24);
+  z-index: 0;
+  transition: transform 900ms var(--ease-royal), opacity 500ms ease;
+}
+
+.pin-backing-line {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(184, 146, 74, 0.28);
+  border-radius: 3px;
+}
+
+/* Second soft sand mat sheet peeking at opposite angle */
+.pin-backing-alt {
+  position: absolute;
+  inset: 2% -3% -5% 3%;
+  border-radius: 4px;
+  transform: rotate(3.6deg);
+  background: linear-gradient(160deg, #eadbc4 0%, #dfc9a9 100%);
+  box-shadow: 0 20px 40px -18px rgba(72, 48, 18, 0.28);
+  z-index: 0;
+  transition: transform 900ms var(--ease-royal), opacity 500ms ease;
+}
+
+/* Override envelope container inside suite */
+.pin-suite .env {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 2;
+  aspect-ratio: auto;
+  transform: none !important;
+}
+
+.pin-suite .env-shadow {
+  left: 4%;
+  right: 4%;
+  bottom: -22px;
+  height: 44px;
+  background: radial-gradient(ellipse at center, rgba(66, 44, 16, 0.4), transparent 72%);
+  filter: blur(12px);
+}
+
+.pin-suite .env-back {
+  background: linear-gradient(180deg, #efe2cb 0%, #e4d3b6 100%);
+  box-shadow: 0 28px 54px -20px rgba(74, 50, 20, 0.34);
+}
+
+.pin-suite .env-flap {
+  height: 65%;
+  transition: transform 900ms cubic-bezier(0.45, 0.02, 0.2, 1) 340ms, z-index 0s linear 660ms;
+}
+
+/* Champagne Silk Chiffon Ribbons */
+.pin-ribbon {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 480ms ease 80ms, transform 680ms var(--ease-royal) 60ms;
+}
+
+.pin-ribbon-h {
+  left: -1.5%;
+  right: -1.5%;
+  top: 59%;
+  height: 16px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(220, 198, 162, 0.32) 0%,
+    rgba(255, 250, 240, 0.92) 32%,
+    rgba(232, 211, 174, 0.85) 68%,
+    rgba(196, 164, 114, 0.42) 100%
+  );
+  box-shadow: 0 4px 10px rgba(78, 54, 22, 0.16);
+}
+
+.pin-ribbon-v {
+  top: -1.5%;
+  bottom: -1.5%;
+  left: 50%;
+  width: 16px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(220, 198, 162, 0.32) 0%,
+    rgba(255, 250, 240, 0.9) 34%,
+    rgba(232, 211, 174, 0.82) 68%,
+    rgba(196, 164, 114, 0.4) 100%
+  );
+  box-shadow: 3px 0 10px rgba(78, 54, 22, 0.14);
+}
+
+/* Soft Curved Ribbon Tails draping beneath the seal */
+.pin-ribbon-tail {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  width: 14px;
+  height: 76px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(236, 217, 182, 0.72),
+    rgba(255, 251, 243, 0.92),
+    rgba(210, 184, 138, 0.68)
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+  box-shadow: 0 8px 12px rgba(76, 52, 20, 0.16);
+  transform-origin: top center;
+  transition: opacity 420ms ease, transform 620ms var(--ease-royal);
+}
+
+.tail-left {
+  transform: translateX(-95%) rotate(22deg);
+}
+
+.tail-right {
+  transform: translateX(-5%) rotate(-24deg);
+}
+
+/* Delicate Pressed Baby's Breath Sprig tucked diagonally behind seal */
+.pin-sprig {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  width: clamp(82px, 20vw, 118px);
+  height: auto;
+  z-index: 6;
+  pointer-events: none;
+  transform: translate(-18%, -84%) rotate(16deg);
+  filter: drop-shadow(0 6px 8px rgba(72, 50, 22, 0.18));
+  transform-origin: 20% 85%;
+  transition: opacity 520ms ease 60ms, transform 750ms var(--ease-royal) 40ms;
+}
+
+/* Molten Gold Seal sitting over ribbon intersection */
+.pin-suite .env-seal {
+  top: 59%;
+  width: clamp(72px, 17vw, 96px);
+  z-index: 8;
+}
+
+/* Arched Letterpress Card sliding out */
+.pin-suite .env-card {
+  left: 7%;
+  right: 7%;
+  top: 6%;
+  height: 90%;
+  border-radius: 180px 180px 4px 4px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f7efe0 100%);
+  border: 1px solid rgba(188, 148, 78, 0.55);
+  box-shadow: 0 18px 36px -12px rgba(72, 48, 18, 0.25);
+  overflow: hidden;
+  transition: transform 1050ms cubic-bezier(0.18, 0.92, 0.22, 1) 880ms;
+}
+
+.pin-suite .env-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 36%, rgba(255, 240, 198, 0.55) 50%, transparent 64%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+.pin-suite .env-card-frame {
+  inset: 9px;
+  border-radius: 170px 170px 2px 2px;
+  padding-top: 14%;
+  gap: 6px;
+}
+
+.ec-venue {
+  margin-top: 2px;
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.62rem, 1.5vw, 0.74rem);
+  color: #6b564a;
+}
+
+/* Clean editorial text footer — NO chunky pill box */
+.gate-couple {
+  font-family: var(--font-devanagari);
+  font-size: clamp(1.65rem, 4.8vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--wine-rich);
+}
+
+.pin-tap-cue {
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(166, 131, 70, 0.65);
+}
+
+.pin-tap-cue .cta-shimmer {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--gold-deep);
+}
+
+.gate-trigger:hover .pin-tap-cue {
+  border-bottom-color: var(--wine-rich);
+}
+
+.gate-trigger:hover .pin-tap-cue .cta-shimmer {
+  color: var(--wine-rich);
+}
+
+/* Opening Choreography */
+.gate-overlay.is-opening .pin-header,
+.gate-overlay.is-opening .pin-footer {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.gate-overlay.is-opening .pin-ribbon-h {
+  opacity: 0;
+  transform: translateY(-50%) scaleX(1.18);
+}
+
+.gate-overlay.is-opening .pin-ribbon-v {
+  opacity: 0;
+  transform: translateX(-50%) scaleY(1.12);
+}
+
+.gate-overlay.is-opening .tail-left {
+  opacity: 0;
+  transform: translate(-180%, 30px) rotate(42deg);
+}
+
+.gate-overlay.is-opening .tail-right {
+  opacity: 0;
+  transform: translate(90%, 30px) rotate(-42deg);
+}
+
+.gate-overlay.is-opening .pin-sprig {
+  opacity: 0;
+  transform: translate(28%, -120%) rotate(42deg) scale(1.08);
+}
+
+.gate-overlay.is-opening .pin-backing {
+  transform: rotate(-10deg) translate(-18px, 12px);
+  opacity: 0.3;
+}
+
+.gate-overlay.is-opening .pin-backing-alt {
+  transform: rotate(9deg) translate(18px, 12px);
+  opacity: 0.3;
+}
+
+.gate-overlay.is-opening .env-card {
+  transform: translateY(-50%);
+}
+
+.gate-overlay.is-opening .env-card::after {
+  animation: pinSheen 950ms ease 1100ms forwards;
+}
+
+@keyframes pinSheen {
+  to { transform: translateX(115%); }
+}
+
+.gate-overlay.is-opened .pin-suite {
+  transform: scale(1.1);
+}
+
+@media (max-width: 720px) {
+  .pin-suite {
+    width: min(88vw, 420px);
+  }
+  .pin-backing {
+    inset: -3% -3.5% 2% -3%;
+  }
+  .pin-backing-alt {
+    inset: 2% -2% -4% 2%;
+  }
+  .pin-ribbon-tail {
+    height: 60px;
+  }
+  .pin-suite .env-card-frame {
+    padding-top: 12%;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-sunlight { animation: none !important; }
+  .pin-ribbon, .pin-ribbon-tail, .pin-sprig, .pin-backing, .pin-backing-alt, .env-card {
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}
